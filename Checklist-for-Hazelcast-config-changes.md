@@ -1,0 +1,48 @@
+These classes should be checked that all structures and fields have been covered. This list can be used as a checklist when adding new configuration types.
+
+#### Dynamic config
+- `ClientDynamicClusterConfig` and `DynamicConfigurationAwareConfig`
+- `ConfigurationService`
+- `ClusterWideConfigurationService`, `ClusterWideConfigurationService#registerConfigLocally`
+
+#### Permissions
+- `PermissionConfig`
+- `com.hazelcast.security.SecurityUtil#createPermission`
+- `com.hazelcast.security.SecurityUtilTest#testCreatePermission()`
+- `com.hazelcast.security.permission.ActionConstants#PERMISSION_FACTORY_MAP`
+- `com.hazelcast.client.security.ClientSecurityTest`
+
+#### Hazelcast Member config
+- `hazelcast-config-4.x.xsd`
+- `MemberDomConfigProcessor`, `YamlMemberDomConfigProcessor` (only if YAML needs to derive)
+- XML & YAML tests: `AbstractConfigBuilderTest` -> `[XML&Yaml]ConfigBuilderTest`
+  - XML-specific tests: `XmlOnlyConfigBuilderTest` 
+  - YAML-specific tests: `YamlOnlyConfigBuilderTest`
+- `ConfigXmlGenerator`, `ConfigXmlGeneratorTest`
+- `ConfigCompatibilityChecker` (used by `ConfigDefaultsTest`, `XmlOnlyConfigBuilderTest#testConfig2Xml2FullConfig` and 
+`XmlOnlyConfigBuilderTest#testConfig2Xml2FullConfig_withAdvancedNetworkConfig` and `XmlOnlyConfigBuilderTest#testConfig2Xml2DefaultConfig`)
+- full configs:
+  - `hazelcast-fullconfig-without-network.[xml&yaml]` (included into the two below)
+  - `hazelcast-fullconfig.[xml&yaml]`
+  - `hazelcast-fullconfig-advanced-network-config.[xml&yaml]`
+- `hazelcast-default.[xml&yaml]` and `hazelcast-full-example.[xml&yaml]`
+- if you have permissions, also add them to 
+  - the `permissions` type in the `hazelcast-config-4.x.xsd`. 
+  - `MemberDomProcessor#handleSecurityPermissions`
+  - `YamlConfigBuilder#handleSecurityPermissions`
+  - `hazelcast-fullconfig-without-network.[xml&yaml]` (verified by `AbstractConfigBuilderTest#testAllPermissionsCovered`)
+
+#### JSON
+- check if there is a corresponding JSON DTO, e.g. `MapConfigDTO` where the field needs to be added
+
+##### Verify
+- equality of xml and yaml files: `XmlYamlConfigBuilderEqualsTest` (relies on `ConfigXmlGenerator`)
+- declarative config tests (in intellij):
+  - Test kind: Pattern
+  - Pattern: `^.*Yaml.*Test$||com.hazelcast.config.yaml.W3cDomTest||com.hazelcast.config.ServiceConfigTest||^.*Xml.*Test$||^.*XML.*Test$`
+
+#### Hazelcast Spring config
+- `hazelcast-spring-4.x.xsd`
+- `SpringXmlConfigBuilder`, `fullConfig-applicationContext-hazelcast.xml` and `TestFullApplicationContext`
+  - add under root element to be able to create an instance of the data structure declaratively (see [here](https://github.com/mmedenjak/hazelcast/blob/0af05865db41d35e21a1e65776ff198c37f12d41/hazelcast-spring/src/test/resources/com/hazelcast/spring/fullConfig-applicationContext-hazelcast.xml#L607-L624)). If added here, also add in `HazelcastNamespaceHandler`
+  - if you have permissions, also add them to `hazelcast-spring-4.x.xsd`  under `client-permissions` element.
