@@ -32,6 +32,29 @@ These classes should be checked that all structures and fields have been covered
   - `YamlConfigBuilder#handleSecurityPermissions`
   - `hazelcast-fullconfig-without-network.[xml&yaml]` (verified by `AbstractConfigBuilderTest#testAllPermissionsCovered`)
 
+#### Hazelcast Client config
+- ClientConfig
+- hazelcast-client-config-4.0.xsd
+- hazelcast-client-full.xml
+- hazelcast-client-full.yaml
+- hazelcast-client-full.yaml
+- hazelcast-client-full-example.yaml
+- ClientDomConfigProcessor.java , YamlClientDomConfigProcessor.java (only if YAML needs to derive)
+- ClientConfigSections.java (for root client configs)
+- AbstractClientConfigBuilderTest.java
+
+- ClientConfigXmlGenerator.java
+- ClientConfigXmlGeneratorTest.java
+
+- FailoverClientConfigSupport.java
+- FailoverConfigTest.java
+
+#### Hazelcast Spring client config
+- TestClientApplicationContext.java
+- HazelcastClientBeanDefinitionParser.java
+- node-client-applicationContext-hazelcast.xml
+- hazelcast-spring-4.0.xsd
+
 #### JSON
 - check if there is a corresponding JSON DTO, e.g. `MapConfigDTO` where the field needs to be added
 
