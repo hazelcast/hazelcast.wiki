@@ -32,40 +32,40 @@ These classes should be checked that all structures and fields have been covered
   - `YamlConfigBuilder#handleSecurityPermissions`
   - `hazelcast-fullconfig-without-network.[xml&yaml]` (verified by `AbstractConfigBuilderTest#testAllPermissionsCovered`)
 
-#### Hazelcast Client config
-- ClientConfig
-- hazelcast-client-config-4.0.xsd
-- hazelcast-client-full.xml
-- hazelcast-client-full.yaml
-- hazelcast-client-full.yaml
-- hazelcast-client-full-example.yaml
-- ClientDomConfigProcessor.java , YamlClientDomConfigProcessor.java (only if YAML needs to derive)
-- ClientConfigSections.java (for root client configs)
-- AbstractClientConfigBuilderTest.java
-
-- ClientConfigXmlGenerator.java
-- ClientConfigXmlGeneratorTest.java
-
-- FailoverClientConfigSupport.java
-- FailoverConfigTest.java
-
-#### Hazelcast Spring client config
-- TestClientApplicationContext.java
-- HazelcastClientBeanDefinitionParser.java
-- node-client-applicationContext-hazelcast.xml
-- hazelcast-spring-4.0.xsd
-
-#### JSON
-- check if there is a corresponding JSON DTO, e.g. `MapConfigDTO` where the field needs to be added
-
 ##### Verify
 - equality of xml and yaml files: `XmlYamlConfigBuilderEqualsTest` (relies on `ConfigXmlGenerator`)
 - declarative config tests (in intellij):
   - Test kind: Pattern
   - Pattern: `^.*Yaml.*Test$||com.hazelcast.config.yaml.W3cDomTest||com.hazelcast.config.ServiceConfigTest||^.*Xml.*Test$||^.*XML.*Test$`
 
+#### Hazelcast Client config
+- `ClientConfig`
+- `hazelcast-client-config-4.0.xsd`
+- `hazelcast-client-full.xml`
+- `hazelcast-client-full.yaml`
+- `hazelcast-client-full.yaml`
+- `hazelcast-client-full-example.yaml`
+- `ClientDomConfigProcessor` , `YamlClientDomConfigProcessor` (only if YAML needs to derive)
+- `ClientConfigSections` (for root client configs)
+- `AbstractClientConfigBuilderTest`
+
+- `ClientConfigXmlGenerator`
+- `ClientConfigXmlGeneratorTest`
+
+- `FailoverClientConfigSupport`
+- `FailoverConfigTest`
+
+#### JSON
+- check if there is a corresponding JSON DTO, e.g. `MapConfigDTO` where the field needs to be added
+
 #### Hazelcast Spring config
 - `hazelcast-spring-4.x.xsd`
 - `SpringXmlConfigBuilder`, `fullConfig-applicationContext-hazelcast.xml` and `TestFullApplicationContext`
   - add under root element to be able to create an instance of the data structure declaratively (see [here](https://github.com/mmedenjak/hazelcast/blob/0af05865db41d35e21a1e65776ff198c37f12d41/hazelcast-spring/src/test/resources/com/hazelcast/spring/fullConfig-applicationContext-hazelcast.xml#L607-L624)). If added here, also add in `HazelcastNamespaceHandler`
   - if you have permissions, also add them to `hazelcast-spring-4.x.xsd`  under `client-permissions` element.
+
+#### Hazelcast Spring client config
+- `TestClientApplicationContext`
+- `HazelcastClientBeanDefinitionParser`
+- `node-client-applicationContext-hazelcast.xml`
+- `hazelcast-spring-4.0.xsd`
