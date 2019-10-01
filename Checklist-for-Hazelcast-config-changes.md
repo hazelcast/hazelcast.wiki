@@ -48,12 +48,8 @@ These classes should be checked that all structures and fields have been covered
 - `ClientDomConfigProcessor` , `YamlClientDomConfigProcessor` (only if YAML needs to derive)
 - `ClientConfigSections` (for root client configs)
 - `AbstractClientConfigBuilderTest`
-
-- `ClientConfigXmlGenerator`
-- `ClientConfigXmlGeneratorTest`
-
-- `FailoverClientConfigSupport`
-- `FailoverConfigTest`
+- `ClientConfigXmlGenerator` and its test `ClientConfigXmlGeneratorTest`
+- `FailoverClientConfigSupport` and its test `FailoverConfigTest`
 
 #### JSON
 - check if there is a corresponding JSON DTO, e.g. `MapConfigDTO` where the field needs to be added
