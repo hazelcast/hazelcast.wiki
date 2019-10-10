@@ -7,6 +7,21 @@ toc::[]
 
 Features introduced in 4.0 and links to their pull requests.
 
+== Client protocol
+
+=== Client protocol version 2
+* https://github.com/hazelcast/hazelcast/pull/15244
+* https://github.com/hazelcast/hazelcast/pull/15585
+* https://github.com/hazelcast/hazelcast/pull/15489
+* https://github.com/hazelcast/hazelcast/pull/15450
+* https://github.com/hazelcast/hazelcast/pull/15572
+
+=== Client protocol robustness
+* https://github.com/hazelcast/hazelcast/pull/15396
+* https://github.com/hazelcast/hazelcast-enterprise/pull/3100
+
+Introduce the message size limit for unauthenticated connections.
+
 == Security
 
 === Typed security configuration
@@ -31,7 +46,7 @@ Two new JAAS login modules are introduced to authenticate against LDAP servers.
 .Summary:
 * Make TLS peer certificate chain available for later reuse;
 * Provide JAAS Callback to retrieve the peer's TLS certificate chain in login modules;
-* Provide out-of-the box login module which can parse Principal names from attribute(s) in the client certificates
+* Provide out-of-the-box login module which can parse Principal names from attribute(s) in the client certificates
 
 === Clean-up JAAS authentication (EE)
 * https://github.com/hazelcast/hazelcast/pull/15097
@@ -43,9 +58,3 @@ Two new JAAS login modules are introduced to authenticate against LDAP servers.
 * introduce a concept of security roles to distinguish between (a single) connecting side identity and its privileges;
 * use Credentials object only for authentication to prevent secrets leaks;
 * cleanup Credentials interface;
-
-=== Client protocol robustness
-* https://github.com/hazelcast/hazelcast/pull/15396
-* https://github.com/hazelcast/hazelcast-enterprise/pull/3100
-
-Introduce message size limit for unauthenticated connections.
