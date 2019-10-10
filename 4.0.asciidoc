@@ -107,7 +107,7 @@ it is quite verbose
 
 The goal is trying to address the issues above by providing both simple and safe ways of configuring WAN, when our built-in implementation and when using a custom implementation. This change deals solely with simplifying WAN replication configuration and making it more natural and easier to use. There is no new functionality provided to the user.
 
-== Migrate `com.hazelcast.core.ICompletableFuture` to `java.util.concurrent.CompletionStage`
+== Migrate from `ICompletableFuture` to `CompletionStage`
 
 * https://github.com/hazelcast/hazelcast/pull/15441
 * https://github.com/hazelcast/hazelcast-enterprise/pull/3211
