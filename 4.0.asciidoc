@@ -62,14 +62,6 @@ Two new JAAS login modules are introduced to authenticate against LDAP servers.
 == WAN replication
 
 === Cleanup WAN publisher SPI
-In 3.x, the WAN publisher SPI allows the user to plug into the lifecycle of a map/cache entry and replicate the updates to another system. For example, we have an integration with the Solace message broker (https://github.com/hazelcast/hazelcast-solace). A user might implement replication to Kafka or some JMS queue or even write out map and cache event changes to a log on disk. The issues with the previous SPI were:
-* multiple interfaces to implement
-* leaking internals in public SPI
-* different interfaces for WAN replication events, depending on OS or EE
-* unused methods
-* private classes exposed in public package
-The goal is to clean up and simplify the SPI that needs to be implemented by the user.
-
 * https://github.com/hazelcast/hazelcast-enterprise/pull/3033
 * https://github.com/hazelcast/hazelcast/pull/15195
 * https://github.com/hazelcast/hazelcast-enterprise/pull/3048
@@ -79,26 +71,38 @@ The goal is to clean up and simplify the SPI that needs to be implemented by the
 * https://github.com/hazelcast/hazelcast/pull/15527
 * https://github.com/hazelcast/hazelcast-enterprise/pull/3146
 
-=== WAN protocol
-Currently, there is no way of evolving WAN as there is no cluster information/metadata sent between the source and target cluster. This makes it very hard to implement new features on top of WAN or optimise the format of the data sent from the source to the target cluster. Because of this, we need to introduce a protocol with which the clusters can negotiate the set of supported features and the version of the protocol supported by the target cluster. After an initial connection is established, ideally the protocol should:
-* send cluster information from the source to the target cluster
-* the target cluster should respond by sending its cluster information
-* this negotiation needs to be done periodically since both the source and target cluster version and capabilities may change over time (rolling upgrades)
-* both the source and the target cluster may contain multiple implementations of different versions of the WAN protocol, allowing us to keep indefinite backward compatibility
+In 3.x, the WAN publisher SPI allows the user to plug into the lifecycle of a map/cache entry and replicate the updates to another system. For example, we have an integration with the Solace message broker (https://github.com/hazelcast/hazelcast-solace). A user might implement replication to Kafka or some JMS queue or even write out map and cache event changes to a log on disk. The issues with the previous SPI were:
 
+* multiple interfaces to implement
+* leaking internals in public SPI
+* different interfaces for WAN replication events, depending on OS or EE
+* unused methods
+* private classes exposed in public package
+
+The goal is to clean up and simplify the SPI that needs to be implemented by the user.
+
+=== WAN protocol
 * https://github.com/hazelcast/hazelcast/pull/14934
 * https://github.com/hazelcast/hazelcast-enterprise/pull/2926
 * https://github.com/hazelcast/hazelcast/pull/15407
 * https://github.com/hazelcast/hazelcast-enterprise/pull/3104
 
+Currently, there is no way of evolving WAN as there is no cluster information/metadata sent between the source and target cluster. This makes it very hard to implement new features on top of WAN or optimise the format of the data sent from the source to the target cluster. Because of this, we need to introduce a protocol with which the clusters can negotiate the set of supported features and the version of the protocol supported by the target cluster. After an initial connection is established, ideally the protocol should:
+
+* send cluster information from the source to the target cluster
+* the target cluster should respond by sending its cluster information
+* this negotiation needs to be done periodically since both the source and target cluster version and capabilities may change over time (rolling upgrades)
+* both the source and the target cluster may contain multiple implementations of different versions of the WAN protocol, allowing us to keep indefinite backward compatibility
+
 === WAN configuration
+* https://github.com/hazelcast/hazelcast/pull/15309
+* https://github.com/hazelcast/hazelcast-enterprise/pull/3078
+
 Configuring WAN can be a bit difficult.
 
 * the user needs to list the fully qualified class name of the WAN implementation that should be used. In most cases, this is our internal implementation and will always be the same
 * there are various configuration options, some of which are present as java class instance fields or XML nodes and attributes with javaDoc, others are present in a properties list where the user needs to correctly copy the property name without any IDE help. If there is an error in the property name, it will not be detected
 * if the user wants to use a custom WAN publisher SPI implementation, some configuration options don't make sense as they are tied to our implementation (e.g. WAN queue size)
 it is quite verbose
-The goal is trying to address the issues above by providing both simple and safe ways of configuring WAN, when our built-in implementation and when using a custom implementation. This change deals solely with simplifying WAN replication configuration and making it more natural and easier to use. There is no new functionality provided to the user.
 
-* https://github.com/hazelcast/hazelcast/pull/15309
-* https://github.com/hazelcast/hazelcast-enterprise/pull/3078
+The goal is trying to address the issues above by providing both simple and safe ways of configuring WAN, when our built-in implementation and when using a custom implementation. This change deals solely with simplifying WAN replication configuration and making it more natural and easier to use. There is no new functionality provided to the user.
