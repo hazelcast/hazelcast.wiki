@@ -1,7 +1,7 @@
 :toc: macro
 :toc-title:
 :toclevels: 99
-# Hazelcast 4.0
+# Hazelcast 4.0 features
 
 toc::[]
 
