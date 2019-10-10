@@ -22,6 +22,32 @@ toc::[]
 
 Introduce the message size limit for unauthenticated connections.
 
+== Distribution
+=== Javadoc JAR for hazelcast-enterprise-all (EE)
+
+A Javadoc JAR is available also for the `hazelcast-enterprise-all` artifact.
+
+== Hot Restart
+=== Hot Restart encryption at rest (EE)
+* https://github.com/hazelcast/hazelcast/pull/15329
+* https://github.com/hazelcast/hazelcast-enterprise/pull/3148
+
+Hot Restart data stored on disk may contain sensitive information. This feature introduces an option to use symmetric encryption on the Hot Restart data file level.
+
+== REST API
+=== Added support for updating the license (EE)
+* https://github.com/hazelcast/hazelcast/pull/15370
+* https://github.com/hazelcast/hazelcast-enterprise/pull/3090
+
+Introduced a REST API endpoint that makes it possible to update the license on a running cluster.
+
+== Query
+=== Predicate API cleanup
+* https://github.com/hazelcast/hazelcast/pull/15142
+* https://github.com/hazelcast/hazelcast-enterprise/pull/3028
+
+The `Predicate` API has been cleaned up to eliminate exposing internal interfaces and classes.
+
 == Security
 
 === Typed security configuration
@@ -106,10 +132,3 @@ Configuring WAN can be a bit difficult.
 it is quite verbose
 
 The goal is trying to address the issues above by providing both simple and safe ways of configuring WAN, when our built-in implementation and when using a custom implementation. This change deals solely with simplifying WAN replication configuration and making it more natural and easier to use. There is no new functionality provided to the user.
-
-== Hot Restart
-=== Hot Restart encryption at rest (EE)
-* https://github.com/hazelcast/hazelcast/pull/15329
-* https://github.com/hazelcast/hazelcast-enterprise/pull/3148
-
-Hot Restart data stored on disk may contain sensitive information. This feature introduces an option to use symmetric encryption on the Hot Restart data file level.
