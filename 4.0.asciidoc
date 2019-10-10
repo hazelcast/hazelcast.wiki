@@ -132,3 +132,12 @@ Configuring WAN can be a bit difficult.
 it is quite verbose
 
 The goal is trying to address the issues above by providing both simple and safe ways of configuring WAN, when our built-in implementation and when using a custom implementation. This change deals solely with simplifying WAN replication configuration and making it more natural and easier to use. There is no new functionality provided to the user.
+
+== Migration from ICompletableFuture to CompletionStage
+
+* https://github.com/hazelcast/hazelcast/pull/15441
+* https://github.com/hazelcast/hazelcast-enterprise/pull/3211
+
+.Summary:
+
+In Hazelcast 3.x series, `com.hazelcast.core.ICompletableFuture` was introduced to enable reactive programming style. `ICompletableFuture` was intended as a temporary, JDK 6 compatible replacement for `java.util.concurrent.CompletableFuture` that was introduced in Java 8. Since Hazelcast 4.0 requires Java 8, `ICompletableFuture` is now removed. Async Hazelcast API methods return `java.util.concurrent.CompletionStage` which allows for chaining of further computation stages. Using `CompletionStage.toCompletableFuture()` allows interoperability with other frameworks that use `CompletableFuture`.
