@@ -138,6 +138,11 @@ The goal is trying to address the issues above by providing both simple and safe
 * https://github.com/hazelcast/hazelcast/pull/15441
 * https://github.com/hazelcast/hazelcast-enterprise/pull/3211
 
-.Summary:
-
 In Hazelcast 3.x series, `com.hazelcast.core.ICompletableFuture` was introduced to enable reactive programming style. `ICompletableFuture` was intended as a temporary, JDK 6 compatible replacement for `java.util.concurrent.CompletableFuture` that was introduced in Java 8. Since Hazelcast 4.0 requires Java 8, `ICompletableFuture` is now removed. Async Hazelcast API methods return `java.util.concurrent.CompletionStage` which allows for chaining of further computation stages. Using `CompletionStage.toCompletableFuture()` allows interoperability with other frameworks that use `CompletableFuture`.
+
+== Non-volatile Persistent Memory support
+
+* https://github.com/hazelcast/hazelcast/pull/15337
+* https://github.com/hazelcast/hazelcast-enterprise/pull/3085
+
+The goal is to support non-volatile persistent memory for data structures like IMap, ICache and NearCache. With minimum configuration changes and no application code changes customers would be able to use Intel Optane DC memory as off-heap HD memory. There is no need to install any third-party libraries to use Intel Optane DC, all necessary libraries are delivered with Hazelcast 4.0 distribution.
