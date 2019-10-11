@@ -10,15 +10,17 @@ toc::[]
 == Client protocol
 
 === Client protocol version 2
-* https://github.com/hazelcast/hazelcast/pull/15244
-* https://github.com/hazelcast/hazelcast/pull/15585
-* https://github.com/hazelcast/hazelcast/pull/15489
-* https://github.com/hazelcast/hazelcast/pull/15450
-* https://github.com/hazelcast/hazelcast/pull/15572
+
+PRs:
+https://github.com/hazelcast/hazelcast/pull/15244[#15244],
+https://github.com/hazelcast/hazelcast/pull/15585[#15585],
+https://github.com/hazelcast/hazelcast/pull/15489[#15489],
+https://github.com/hazelcast/hazelcast/pull/15450[#15450],
+https://github.com/hazelcast/hazelcast/pull/15572[#15572],
 
 === Client protocol robustness
-* https://github.com/hazelcast/hazelcast/pull/15396
-* https://github.com/hazelcast/hazelcast-enterprise/pull/3100
+https://github.com/hazelcast/hazelcast/pull/15396[#15396],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3100[EE#3100],
 
 Introduce the message size limit for unauthenticated connections.
 
@@ -29,30 +31,30 @@ A Javadoc JAR is available also for the `hazelcast-enterprise-all` artifact.
 
 == Hot Restart
 === Hot Restart encryption at rest (EE)
-* https://github.com/hazelcast/hazelcast/pull/15329
-* https://github.com/hazelcast/hazelcast-enterprise/pull/3148
+https://github.com/hazelcast/hazelcast/pull/15329[#15329],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3148[EE#3148],
 
 Hot Restart data stored on disk may contain sensitive information. This feature introduces an option to use symmetric encryption on the Hot Restart data file level.
 
 == REST API
 === Added support for updating the license (EE)
-* https://github.com/hazelcast/hazelcast/pull/15370
-* https://github.com/hazelcast/hazelcast-enterprise/pull/3090
+https://github.com/hazelcast/hazelcast/pull/15370[#15370],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3090[EE#3090],
 
 Introduced a REST API endpoint that makes it possible to update the license on a running cluster.
 
 == Query
 === Predicate API cleanup
-* https://github.com/hazelcast/hazelcast/pull/15142
-* https://github.com/hazelcast/hazelcast-enterprise/pull/3028
+https://github.com/hazelcast/hazelcast/pull/15142[#15142],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3028[EE#3028],
 
 The `Predicate` API has been cleaned up to eliminate exposing internal interfaces and classes.
 
 == Security
 
 === Typed security configuration
-* https://github.com/hazelcast/hazelcast/pull/15651
-* https://github.com/hazelcast/hazelcast-enterprise/pull/3193
+https://github.com/hazelcast/hazelcast/pull/15651[#15651],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3193[EE#3193],
 
 .Topics:
 * replace `<group>` configuration by simple `<cluster-name>`
@@ -61,13 +63,13 @@ The `Predicate` API has been cleaned up to eliminate exposing internal interface
 * use similar identity configuration in client config
 
 === LDAP-based authentication (EE)
-* https://github.com/hazelcast/hazelcast-enterprise/pull/3114
+https://github.com/hazelcast/hazelcast-enterprise/pull/3114[EE#3114],
 
 Two new JAAS login modules are introduced to authenticate against LDAP servers.
 
 === X.509-based authentication (EE)
-* https://github.com/hazelcast/hazelcast/pull/15106
-* https://github.com/hazelcast/hazelcast-enterprise/pull/3006
+https://github.com/hazelcast/hazelcast/pull/15106[#15106],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3006[EE#3006],
 
 .Summary:
 * Make TLS peer certificate chain available for later reuse;
@@ -75,8 +77,8 @@ Two new JAAS login modules are introduced to authenticate against LDAP servers.
 * Provide out-of-the-box login module which can parse Principal names from attribute(s) in the client certificates
 
 === Clean-up JAAS authentication (EE)
-* https://github.com/hazelcast/hazelcast/pull/15097
-* https://github.com/hazelcast/hazelcast-enterprise/pull/3003
+https://github.com/hazelcast/hazelcast/pull/15097[#15097],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3003[EE#3003],
 
 .Topics:
 * follow JAAS best practices;
@@ -88,14 +90,14 @@ Two new JAAS login modules are introduced to authenticate against LDAP servers.
 == WAN replication
 
 === Cleanup WAN publisher SPI
-* https://github.com/hazelcast/hazelcast-enterprise/pull/3033
-* https://github.com/hazelcast/hazelcast/pull/15195
-* https://github.com/hazelcast/hazelcast-enterprise/pull/3048
-* https://github.com/hazelcast/hazelcast-enterprise/pull/3065
-* https://github.com/hazelcast/hazelcast/pull/15432
-* https://github.com/hazelcast/hazelcast-enterprise/pull/3111
-* https://github.com/hazelcast/hazelcast/pull/15527
-* https://github.com/hazelcast/hazelcast-enterprise/pull/3146
+https://github.com/hazelcast/hazelcast-enterprise/pull/3033[EE#3033],
+https://github.com/hazelcast/hazelcast/pull/15195[#15195],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3048[EE#3048],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3065[EE#3065],
+https://github.com/hazelcast/hazelcast/pull/15432[#15432],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3111[EE#3111],
+https://github.com/hazelcast/hazelcast/pull/15527[#15527],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3146[EE#3146],
 
 In 3.x, the WAN publisher SPI allows the user to plug into the lifecycle of a map/cache entry and replicate the updates to another system. For example, we have an integration with the Solace message broker (https://github.com/hazelcast/hazelcast-solace). A user might implement replication to Kafka or some JMS queue or even write out map and cache event changes to a log on disk. The issues with the previous SPI were:
 
@@ -108,10 +110,10 @@ In 3.x, the WAN publisher SPI allows the user to plug into the lifecycle of a ma
 The goal is to clean up and simplify the SPI that needs to be implemented by the user.
 
 === WAN protocol
-* https://github.com/hazelcast/hazelcast/pull/14934
-* https://github.com/hazelcast/hazelcast-enterprise/pull/2926
-* https://github.com/hazelcast/hazelcast/pull/15407
-* https://github.com/hazelcast/hazelcast-enterprise/pull/3104
+https://github.com/hazelcast/hazelcast/pull/14934[#14934],
+https://github.com/hazelcast/hazelcast-enterprise/pull/2926[EE#2926],
+https://github.com/hazelcast/hazelcast/pull/15407[#15407],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3104[EE#3104],
 
 Currently, there is no way of evolving WAN as there is no cluster information/metadata sent between the source and target cluster. This makes it very hard to implement new features on top of WAN or optimise the format of the data sent from the source to the target cluster. Because of this, we need to introduce a protocol with which the clusters can negotiate the set of supported features and the version of the protocol supported by the target cluster. After an initial connection is established, ideally the protocol should:
 
@@ -121,8 +123,8 @@ Currently, there is no way of evolving WAN as there is no cluster information/me
 * both the source and the target cluster may contain multiple implementations of different versions of the WAN protocol, allowing us to keep indefinite backward compatibility
 
 === WAN configuration
-* https://github.com/hazelcast/hazelcast/pull/15309
-* https://github.com/hazelcast/hazelcast-enterprise/pull/3078
+https://github.com/hazelcast/hazelcast/pull/15309[#15309],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3078[EE#3078],
 
 Configuring WAN can be a bit difficult.
 
@@ -135,14 +137,14 @@ The goal is trying to address the issues above by providing both simple and safe
 
 == Migration from ICompletableFuture to CompletionStage
 
-* https://github.com/hazelcast/hazelcast/pull/15441
-* https://github.com/hazelcast/hazelcast-enterprise/pull/3211
+https://github.com/hazelcast/hazelcast/pull/15441[#15441],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3211[EE#3211],
 
 In Hazelcast 3.x series, `com.hazelcast.core.ICompletableFuture` was introduced to enable reactive programming style. `ICompletableFuture` was intended as a temporary, JDK 6 compatible replacement for `java.util.concurrent.CompletableFuture` that was introduced in Java 8. Since Hazelcast 4.0 requires Java 8, `ICompletableFuture` is now removed. Async Hazelcast API methods return `java.util.concurrent.CompletionStage` which allows for chaining of further computation stages. Using `CompletionStage.toCompletableFuture()` allows interoperability with other frameworks that use `CompletableFuture`.
 
 == Non-volatile Persistent Memory support (EE)
 
-* https://github.com/hazelcast/hazelcast/pull/15337
-* https://github.com/hazelcast/hazelcast-enterprise/pull/3085
+https://github.com/hazelcast/hazelcast/pull/15337[#15337],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3085[EE#3085],
 
 The goal is to support non-volatile persistent memory for data structures like IMap, ICache and NearCache. With minimum configuration changes and no application code changes customers would be able to use Intel Optane DC memory as off-heap HD memory. There is no need to install any third-party libraries to use Intel Optane DC, all necessary libraries are delivered with Hazelcast 4.0 distribution.
