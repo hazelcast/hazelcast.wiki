@@ -193,5 +193,5 @@ https://github.com/hazelcast/hazelcast-enterprise/pull/3076[#3076] For further i
 https://github.com/hazelcast/hazelcast/pull/15540[#15540], https://github.com/hazelcast/hazelcast-enterprise/pull/3157[EE#3157] The configuration element group-name is renamed into cluster-name. GroupConfig class is removed.
 
 == Renamed Quorum into SplitBrainProtection
-https://github.com/hazelcast/hazelcast/pull/15444[#15444], https://github.com/hazelcast/hazelcast-enterprise/pull/3117[#3117] The Quorum interface and the сщккуызщтвштп configuration are renamed into SplitBrainProtection. 
+https://github.com/hazelcast/hazelcast/pull/15444[#15444], https://github.com/hazelcast/hazelcast-enterprise/pull/3117[EE#3117] The Quorum interface and the сщккуызщтвштп configuration are renamed into SplitBrainProtection. 
 
