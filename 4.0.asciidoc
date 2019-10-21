@@ -184,5 +184,9 @@ Added UUID support in serialization.
 
 * https://github.com/hazelcast/hazelcast/pull/15366[#15366], https://github.com/hazelcast/hazelcast-enterprise/pull/3091[EE#3091] Client module is removed. Classes are moved to core module.
 hazelcast-client.jar will not be created anymore.
+
+== Removed Legacy Merge Policies
+* https://github.com/hazelcast/hazelcast/pull/15292[#15292]
+https://github.com/hazelcast/hazelcast-enterprise/pull/3076[#3076]
  
 
