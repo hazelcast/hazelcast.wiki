@@ -1,9 +1,9 @@
 :toc: macro
 :toc-title:
 :toclevels: 99
-# Hazelcast 4.0 features
+# Hazelcast 4.0 changes
 
-Features introduced in 4.0 with links to their pull requests.
+Changes introduced in 4.0 with links to their pull requests.
 
 toc::[]
 
