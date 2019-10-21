@@ -186,7 +186,6 @@ Added UUID support in serialization.
 hazelcast-client.jar will not be created anymore.
 
 == Removed Legacy Merge Policies
-* https://github.com/hazelcast/hazelcast/pull/15292[#15292]
-https://github.com/hazelcast/hazelcast-enterprise/pull/3076[#3076]
- 
+* https://github.com/hazelcast/hazelcast/pull/15292[#15292],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3076[#3076] For further info please see https://github.com/hazelcast/hazelcast-reference-manual/blob/master/src/docs/asciidoc/migration_guides.adoc#removal-of-legacy-merge-policies[Removal of Legacy Merge Policies] section of migration guide.  
 
