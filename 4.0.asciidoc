@@ -190,9 +190,8 @@ hazelcast-client.jar will not be created anymore.
 https://github.com/hazelcast/hazelcast-enterprise/pull/3076[#3076] For further info please see https://github.com/hazelcast/hazelcast-reference-manual/blob/master/src/docs/asciidoc/migration_guides.adoc#removal-of-legacy-merge-policies[Removal of Legacy Merge Policies] section of migration guide.  
 
 == Renamed group-name into cluster-name
-The configuration element group-name is renamed into cluster-name. GroupConfig class is removed.
-* https://github.com/hazelcast/hazelcast/pull/15540[#15540], https://github.com/hazelcast/hazelcast-enterprise/pull/3157[EE#3157]
+https://github.com/hazelcast/hazelcast/pull/15540[#15540], https://github.com/hazelcast/hazelcast-enterprise/pull/3157[EE#3157] The configuration element group-name is renamed into cluster-name. GroupConfig class is removed.
 
 == Renamed Quorum into SplitBrainProtection
-The Quorum interface and the сщккуызщтвштп configuration are renamed into SplitBrainProtection. 
-* https://github.com/hazelcast/hazelcast/pull/15444[#15444], https://github.com/hazelcast/hazelcast-enterprise/pull/3117[#3117]
+https://github.com/hazelcast/hazelcast/pull/15444[#15444], https://github.com/hazelcast/hazelcast-enterprise/pull/3117[#3117] The Quorum interface and the сщккуызщтвштп configuration are renamed into SplitBrainProtection. 
+
