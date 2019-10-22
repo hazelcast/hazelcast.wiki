@@ -11,7 +11,6 @@ toc::[]
 
 === Client protocol version 2
 
-PRs:
 https://github.com/hazelcast/hazelcast/pull/15244[#15244],
 https://github.com/hazelcast/hazelcast/pull/15585[#15585],
 https://github.com/hazelcast/hazelcast/pull/15489[#15489],
@@ -31,7 +30,9 @@ A Javadoc JAR is available also for the `hazelcast-enterprise-all` artifact.
 
 === Merged client and core modules
 
-* https://github.com/hazelcast/hazelcast/pull/15366[#15366], https://github.com/hazelcast/hazelcast-enterprise/pull/3091[EE#3091] Client module is removed. Classes are moved to core module.
+https://github.com/hazelcast/hazelcast/pull/15366[#15366], https://github.com/hazelcast/hazelcast-enterprise/pull/3091[EE#3091] 
+
+Client module is removed. Classes are moved to core module.
 hazelcast-client.jar will not be created anymore.
 
 == Hot Restart
@@ -218,8 +219,10 @@ https://github.com/hazelcast/hazelcast-enterprise/pull/3122[#3122]
 Added UUID support in serialization.
 
 == Removed Legacy Merge Policies
-* https://github.com/hazelcast/hazelcast/pull/15292[#15292],
-https://github.com/hazelcast/hazelcast-enterprise/pull/3076[#3076] For further info please see https://github.com/hazelcast/hazelcast-reference-manual/blob/master/src/docs/asciidoc/migration_guides.adoc#removal-of-legacy-merge-policies[Removal of Legacy Merge Policies] section of migration guide.  
+https://github.com/hazelcast/hazelcast/pull/15292[#15292],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3076[#3076] 
+
+We’ve removed the merge policies specific to each data structure. Now you can use the generic merge policies introduced in 3.10. For further info please see https://github.com/hazelcast/hazelcast-reference-manual/blob/master/src/docs/asciidoc/migration_guides.adoc#removal-of-legacy-merge-policies[Removal of Legacy Merge Policies] section of migration guide.  
 
 == Renamed group-name as cluster-name
 https://github.com/hazelcast/hazelcast/pull/15540[#15540], https://github.com/hazelcast/hazelcast-enterprise/pull/3157[EE#3157] The configuration element group-name is renamed into cluster-name. GroupConfig class is removed.
@@ -337,3 +340,9 @@ https://github.com/hazelcast/hazelcast/pull/15121[15121],
 https://github.com/hazelcast/hazelcast-enterprise/pull/2933[EE#2933],
 
 We clearly separated lots of private API classes from public packages. Private API should now be located in packages containing “internal” or “impl”.
+
+== Package Cleanup
+https://github.com/hazelcast/hazelcast/pull/15127[15127],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3017[EE#3017],
+
+We’ve renamed getId() to getClassId in IdentifiedDataSerializable. The getId() method of the IdentifiedDataSerializable interface is a method with a common name, meaning a naming conflict would happen frequently. For example, database entities also have a getId() method.
