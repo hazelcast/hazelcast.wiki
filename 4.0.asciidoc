@@ -306,3 +306,34 @@ https://github.com/hazelcast/hazelcast/pull/14900[14900],
 https://github.com/hazelcast/hazelcast-enterprise/pull/2910[EE#2910]
 
 We’ve removed map reduce. For a more complete, versatile and powerful alternative, please take a look at https://docs.hazelcast.org/docs/jet/latest/manual/[Hazelcast Jet] or the https://docs.hazelcast.org/docs/latest-dev/manual/html-single/#fast-aggregations[Aggregations] that uses the Query infrastructure.
+
+== Package Cleanup
+https://github.com/hazelcast/hazelcast/pull/15569[15569],
+https://github.com/hazelcast/hazelcast/pull/15570[15570],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3163[EE#3163],
+https://github.com/hazelcast/hazelcast/pull/15588[15588],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3171[EE#3171],
+https://github.com/hazelcast/hazelcast/pull/15599[15599],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3173[EE#3173],
+https://github.com/hazelcast/hazelcast/pull/15603[15603],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3176[EE#3176],
+https://github.com/hazelcast/hazelcast/pull/15616[15616],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3178[EE#3178],
+https://github.com/hazelcast/hazelcast/pull/15171[15171],
+https://github.com/hazelcast/hazelcast/pull/15151[15151],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3042[EE#3042],
+https://github.com/hazelcast/hazelcast/pull/15146[15146],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3030[EE#3030],
+https://github.com/hazelcast/hazelcast/pull/15145[15145],
+https://github.com/hazelcast/hazelcast/pull/15129[15129],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3018[EE#3018],
+https://github.com/hazelcast/hazelcast/pull/15124[15124],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3015[EE#3015],
+https://github.com/hazelcast/hazelcast/pull/15123[15123],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3014[EE#3014],
+https://github.com/hazelcast/hazelcast/pull/15122[15122],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3013[EE#3013],
+https://github.com/hazelcast/hazelcast/pull/15121[15121],
+https://github.com/hazelcast/hazelcast-enterprise/pull/2933[EE#2933],
+
+We clearly separated lots of private API classes from public packages. Private API should now be located in packages containing “internal” or “impl”.
