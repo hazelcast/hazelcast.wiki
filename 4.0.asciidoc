@@ -29,6 +29,11 @@ Introduce the message size limit for unauthenticated connections.
 
 A Javadoc JAR is available also for the `hazelcast-enterprise-all` artifact.
 
+=== Merged client and core modules
+
+* https://github.com/hazelcast/hazelcast/pull/15366[#15366], https://github.com/hazelcast/hazelcast-enterprise/pull/3091[EE#3091] Client module is removed. Classes are moved to core module.
+hazelcast-client.jar will not be created anymore.
+
 == Hot Restart
 === Hot Restart encryption at rest (EE)
 https://github.com/hazelcast/hazelcast/pull/15329[#15329],
@@ -36,12 +41,32 @@ https://github.com/hazelcast/hazelcast-enterprise/pull/3148[EE#3148],
 
 Hot Restart data stored on disk may contain sensitive information. This feature introduces an option to use symmetric encryption on the Hot Restart data file level.
 
+== CP subsystem
+=== CP Subsystem Unsafe Mode
+https://github.com/hazelcast/hazelcast/pull/15184[#15184]
+
+Currently to use the CP subsystem, at least 3 nodes are required. But this requirement makes it difficult to test and develop applications. Also, some users do not need the safety guarantees of a CP system but just need the functionality of data structures exposed by CP subsystem with one or two nodes. With Hazelcast 4.0, we allow access to CP data structures even with a single node without providing strong safety guarantees. This mode is called the “unsafe” mode and it replaces concurrent data structures previously deprecated in Hazelcast 3.12 (ILock, IdGenerator, IAtomicLong, IAtomicReference, ICountDownLatch, ISemaphore).
+
+=== CP Subsystem Persistence (EE)
+https://github.com/hazelcast/hazelcast/pull/15654[#15654],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3192[EE#3192],
+
+CP Subsystem Persistence enables CP members persist their local state to stable storage. This capability significantly improves the overall reliability of CP Subsystem by recovering from member and cluster crash scenarios, without sacrificing safety guarantees. Our entire CP subsystem implementation, including the CP subsystem persistence feature, is https://github.com/hazelcast/jepsen/tree/dev/hazelcast[fully covered by the Jepsen testing framework]. 
+
+
 == REST API
 === Added support for updating the license (EE)
 https://github.com/hazelcast/hazelcast/pull/15370[#15370],
 https://github.com/hazelcast/hazelcast-enterprise/pull/3090[EE#3090],
 
 Introduced a REST API endpoint that makes it possible to update the license on a running cluster.
+
+=== JSON support for REST
+https://github.com/hazelcast/hazelcast/pull/15017[#15017]
+
+You can now more naturally access HazelcastJsonValue instances stored in your map via the REST API. The response will be a UTF8 encoded JSON values with the Content-Type header set to application/json.
+
+
 
 == Query
 === Predicate API cleanup
@@ -86,6 +111,12 @@ https://github.com/hazelcast/hazelcast-enterprise/pull/3003[EE#3003],
 * introduce a concept of security roles to distinguish between (a single) connecting side identity and its privileges;
 * use Credentials object only for authentication to prevent secrets leaks;
 * cleanup Credentials interface;
+
+=== HTTPs for Hazelcast bash scripts
+https://github.com/hazelcast/hazelcast/pull/15240[#15240]
+
+We added HTTPs support to cluster.sh, healthcheck.sh and cp-subsystem.sh management scripts.
+
 
 == WAN replication
 
@@ -135,6 +166,12 @@ it is quite verbose
 
 The goal is trying to address the issues above by providing both simple and safe ways of configuring WAN, when our built-in implementation and when using a custom implementation. This change deals solely with simplifying WAN replication configuration and making it more natural and easier to use. There is no new functionality provided to the user.
 
+=== Tracking of WAN Sync Events
+https://github.com/hazelcast/hazelcast/pull/15221[#15221],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3058[EE#3058],
+
+We have introduced better tracking of the state and the progress of WAN synchronization requests. This is most visible when using the Management Center to trigger and track the progress of the WAN synchronization. Now, you can even see the results for previous WAN synchronization requests or even for overlapping synchronization requests.
+
 == Migration from ICompletableFuture to CompletionStage
 
 https://github.com/hazelcast/hazelcast/pull/15441[#15441],
@@ -179,11 +216,6 @@ https://github.com/hazelcast/hazelcast/pull/15291[#15291],
 https://github.com/hazelcast/hazelcast/pull/15473[#15473], 
 https://github.com/hazelcast/hazelcast-enterprise/pull/3122[#3122]
 Added UUID support in serialization.
- 
-== Merged client and core modules
-
-* https://github.com/hazelcast/hazelcast/pull/15366[#15366], https://github.com/hazelcast/hazelcast-enterprise/pull/3091[EE#3091] Client module is removed. Classes are moved to core module.
-hazelcast-client.jar will not be created anymore.
 
 == Removed Legacy Merge Policies
 * https://github.com/hazelcast/hazelcast/pull/15292[#15292],
@@ -195,3 +227,82 @@ https://github.com/hazelcast/hazelcast/pull/15540[#15540], https://github.com/ha
 == Renamed Quorum as SplitBrainProtection
 https://github.com/hazelcast/hazelcast/pull/15444[#15444], https://github.com/hazelcast/hazelcast-enterprise/pull/3117[EE#3117] The Quorum interface and the corresponding configuration are renamed into SplitBrainProtection. 
 
+== MapLoader with Custom TTL
+https://github.com/hazelcast/hazelcast/pull/15107[#15107]
+
+We’ve added the capability to load and store expiration times when loading and storing entries using MapLoader and MapStore. Existing MapLoader and MapStore implementations should continue to work normally but if you need to handle expiration times, you can implement the new EntryLoader and EntryStore interfaces.
+
+== Hazelcast Instances: Using Moby naming
+https://github.com/hazelcast/hazelcast/pull/15036[#15036]
+
+When starting Hazelcast members, each instance would get assigned a generated instance name. Different members are similarly named and when monitoring a cluster through the Management center it can get difficult to distinguish between different members. We now provide more human-readable (and fun!) names using Moby naming - names such as hopeful_turing, jovial_chatelet or brave_driscoll. Since the instance name will be new after restart it will be easier to track member restarts in logs. 
+
+== User Defined Services SPI removal
+https://github.com/hazelcast/hazelcast/pull/15401[#15401],
+https://github.com/hazelcast/hazelcast/pull/15403[#15403],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3102[EE#3102],
+https://github.com/hazelcast/hazelcast/pull/15115[#15115],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3007[EE#3007]
+
+We’ve removed support for adding user-defined services. The reason was that this SPI was not clearly defined and backwards-compatiblity was broken in some occasions due to the fact that the SPI was too complex. This gives us more freedom when evolving Hazelcast and it also gives us an opportunity to provide a new SPI in the future, should there be enough interest. We will still keep the same classes (and we will use them internally) but we will not provide any compatibility guarantees.
+
+== Refactoring of Migration Listener
+https://github.com/hazelcast/hazelcast/pull/15071[#15071]
+
+We’ve redesigned the MigrationListener API to be more intuitive. Previously, on each migration a pair of migration started and migration completed or failed events were fired but this level of detail is not relevant to most users. Now, we send events when the overall migration process starts, when each partition is migrated and when the overall migration process completes. On each step, you can see how many migrations are planned, how many have completed, how much time has elapsed etc.
+
+== Client backup acknowledgment improvements
+https://github.com/hazelcast/hazelcast/pull/14918[#14918],
+https://github.com/hazelcast/hazelcast/pull/15664[#15664]
+
+We’ve improved the performance of client operations involving sync backups by decreasing the number of network hops needed to complete the operation. This feature does not change any safety guarantees involving usage of client and is turned on by default. 
+
+== Removal of Deprecated Classes
+https://github.com/hazelcast/hazelcast/pull/15758[#15758],
+https://github.com/hazelcast/hazelcast/pull/15742[#15742],
+https://github.com/hazelcast/hazelcast/pull/15743[#15743],
+https://github.com/hazelcast/hazelcast/pull/15330[#15330],
+https://github.com/hazelcast/hazelcast-hibernate5/pull/63[hazelcast-hibernate5#63],
+https://github.com/hazelcast/hazelcast/pull/15335[#15335],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3084[EE#3084],
+https://github.com/hazelcast/hazelcast/pull/15091[#15091],
+https://github.com/hazelcast/hazelcast/pull/15679[#15679],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3228[EE#3228],
+https://github.com/hazelcast/hazelcast/pull/15678[#15678],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3207[EE#3207],
+https://github.com/hazelcast/hazelcast/pull/15651[#15651],
+https://github.com/hazelcast/hazelcast/pull/15701[#15701],
+https://github.com/hazelcast/hazelcast/pull/15674[#15674],
+https://github.com/hazelcast/hazelcast/pull/15719[#15719],
+https://github.com/hazelcast/hazelcast/pull/15676[#15676],
+https://github.com/hazelcast/hazelcast/pull/15680[#15680],
+https://github.com/hazelcast/hazelcast/pull/15720[#15720],
+https://github.com/hazelcast/hazelcast/pull/15721[#15721],
+https://github.com/hazelcast/hazelcast/pull/15730[#15730],
+https://github.com/hazelcast/hazelcast/pull/15729[#15729],
+https://github.com/hazelcast/hazelcast/pull/15728[#15728],
+https://github.com/hazelcast/hazelcast/pull/15773[#15773],
+https://github.com/hazelcast/hazelcast/pull/15781[#15781]
+
+There were a number of deprecated and outdated public API and SPI classes which were kept only for backward compatibility. Some of them are no longer used in Hazelcast itself, while others have a better alternative. We’ve now removed those classes.
+
+== Concurrency API Clean-up
+https://github.com/hazelcast/hazelcast/pull/15143[#15143],
+https://github.com/hazelcast/hazelcast/pull/15538[#15538],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3155[EE#3155],
+https://github.com/hazelcast/hazelcast/pull/15539[#15539],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3156[EE#3156],
+https://github.com/hazelcast/hazelcast/pull/15593[#15593],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3172[EE#3172],
+https://github.com/hazelcast/hazelcast/pull/15601[#15601],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3174[EE#3174],
+https://github.com/hazelcast/hazelcast/pull/15625[#15625],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3186[EE#3186],
+
+We’ve replaced the concurrency API implementations with the “unsafe” mode of CP subsystem.
+
+== Removal of MapReduce
+https://github.com/hazelcast/hazelcast/pull/14900[14900],
+https://github.com/hazelcast/hazelcast-enterprise/pull/2910[EE#2910]
+
+We’ve removed map reduce. For a more complete, versatile and powerful alternative, please take a look at https://docs.hazelcast.org/docs/jet/latest/manual/[Hazelcast Jet] or the https://docs.hazelcast.org/docs/latest-dev/manual/html-single/#fast-aggregations[Aggregations] that uses the Query infrastructure.
