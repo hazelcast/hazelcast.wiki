@@ -341,8 +341,54 @@ https://github.com/hazelcast/hazelcast-enterprise/pull/2933[EE#2933],
 
 We clearly separated lots of private API classes from public packages. Private API should now be located in packages containing “internal” or “impl”.
 
-== Package Cleanup
+== IdentifiedDataSerializable.getId rename
 https://github.com/hazelcast/hazelcast/pull/15127[15127],
 https://github.com/hazelcast/hazelcast-enterprise/pull/3017[EE#3017],
 
 We’ve renamed getId() to getClassId in IdentifiedDataSerializable. The getId() method of the IdentifiedDataSerializable interface is a method with a common name, meaning a naming conflict would happen frequently. For example, database entities also have a getId() method.
+
+== IdentifiedDataSerializable.getId rename
+https://github.com/hazelcast/hazelcast/pull/15127[15127],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3017[EE#3017],
+
+We’ve renamed getId() to getClassId in IdentifiedDataSerializable. The getId() method of the IdentifiedDataSerializable interface is a method with a common name, meaning a naming conflict would happen frequently. For example, database entities also have a getId() method.
+
+== Optimize HZ for Single Threaded Situation
+https://github.com/hazelcast/hazelcast/pull/14389[14389],
+https://github.com/hazelcast/hazelcast/pull/14970[14970],
+https://github.com/hazelcast/hazelcast/pull/15668[15668],
+
+Hazelcast clients have been designed to be used by multiple threads; the more threads you throw at it, the better the performance (until it is saturated). This effort improves the situation for single-threaded usage.
+
+== TLS OpenSSL + increased IO threads by default
+https://github.com/hazelcast/hazelcast-enterprise/pull/3168[EE#3168],
+https://github.com/hazelcast/hazelcast/pull/15587[15587],
+
+if the system detects that OpenSSL is available, then it will be enabled by default unless something has been configured otherwise. 
+By default we increase the IO threadcount to processor_count/2 so we'll get as many IO threads as there are processors (internally we multiply by 2 because we have input threads and output threads).
+SSL encryption and decryption is very CPU intensive and the default of 6/8 IO threads isn't sufficient in case of key/value based usages. This PR changes that so we apply our recommendation as an out of the box setting.
+If for whatever reason this gives a performance regression, then use the following system property to revert to the defaults:
+-Dhazelcast.io.thread.count=3 when less than 20 processors
+-Dhazelcast.io.thread.count=4 when equal or more than 20 processors.
+
+== Transaction Commit Fails on WriteBehindQueue Exception
+https://github.com/hazelcast/hazelcast/pull/15186[15186],
+
+Prevents transactional maps inconsistent behavior when WBQ back pressure is enabled.
+
+== Smart client default IO threadcount increase
+https://github.com/hazelcast/hazelcast/pull/15081[15081],
+
+== IO Optimization - NioThread pipeline scheduling
+https://github.com/hazelcast/hazelcast/pull/15552[15552],
+
+== Member default IO threadcount increase >= 20 cores
+https://github.com/hazelcast/hazelcast/pull/15325[15325],
+
+== Client Architectural Improvements
+https://github.com/hazelcast/hazelcast/pull/15397[15397],
+https://github.com/hazelcast/hazelcast/pull/14983[14983],
+https://github.com/hazelcast/hazelcast/pull/15377[15377],
+
+== Ownerless Client
+https://github.com/hazelcast/hazelcast/pull/15327[15327],
