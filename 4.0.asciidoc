@@ -388,7 +388,15 @@ https://github.com/hazelcast/hazelcast/pull/15325[15325],
 == Client Architectural Improvements
 https://github.com/hazelcast/hazelcast/pull/15397[15397],
 https://github.com/hazelcast/hazelcast/pull/14983[14983],
-https://github.com/hazelcast/hazelcast/pull/15377[15377],
+https://github.com/hazelcast/hazelcast/pull/15377[15377]
 
 == Ownerless Client
-https://github.com/hazelcast/hazelcast/pull/15327[15327],
+https://github.com/hazelcast/hazelcast/pull/15327[15327]
+Previously, the clients had an owner member
+responsible for cleaning up their resources after they leave the cluster. Also, the
+ownership information was needed to be replicated to the whole cluster when a client joins the cluster.
+This mechanism have been made simpler by introducing the following system properties
+to control the lifecycle of the clients on the member side:
+
+* `hazelcast.client.cleanup.period.millis`
+* `hazelcast.client.cleanup.timeout.millis`
