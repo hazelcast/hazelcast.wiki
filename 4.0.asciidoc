@@ -338,6 +338,10 @@ https://github.com/hazelcast/hazelcast/pull/15122[15122],
 https://github.com/hazelcast/hazelcast-enterprise/pull/3013[EE#3013],
 https://github.com/hazelcast/hazelcast/pull/15121[15121],
 https://github.com/hazelcast/hazelcast-enterprise/pull/2933[EE#2933],
+https://github.com/hazelcast/hazelcast/pull/15888[15888],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3292[EE#3292],
+https://github.com/hazelcast/hazelcast/pull/15887[15887],
+https://github.com/hazelcast/hazelcast-enterprise/pull/3290[EE#3290],
 
 We clearly separated lots of private API classes from public packages. Private API should now be located in packages containing “internal” or “impl”.
 
