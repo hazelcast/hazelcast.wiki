@@ -347,12 +347,6 @@ https://github.com/hazelcast/hazelcast-enterprise/pull/3017[EE#3017],
 
 We’ve renamed getId() to getClassId in IdentifiedDataSerializable. The getId() method of the IdentifiedDataSerializable interface is a method with a common name, meaning a naming conflict would happen frequently. For example, database entities also have a getId() method.
 
-== IdentifiedDataSerializable.getId rename
-https://github.com/hazelcast/hazelcast/pull/15127[15127],
-https://github.com/hazelcast/hazelcast-enterprise/pull/3017[EE#3017],
-
-We’ve renamed getId() to getClassId in IdentifiedDataSerializable. The getId() method of the IdentifiedDataSerializable interface is a method with a common name, meaning a naming conflict would happen frequently. For example, database entities also have a getId() method.
-
 == Optimize HZ for Single Threaded Situation
 https://github.com/hazelcast/hazelcast/pull/14389[14389],
 https://github.com/hazelcast/hazelcast/pull/14970[14970],
