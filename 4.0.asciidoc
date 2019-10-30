@@ -400,3 +400,6 @@ to control the lifecycle of the clients on the member side:
 
 * `hazelcast.client.cleanup.period.millis`
 * `hazelcast.client.cleanup.timeout.millis`
+
+== Dynamic metrics
+https://github.com/hazelcast/hazelcast/pull/15779[15779]
