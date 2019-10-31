@@ -141,7 +141,7 @@ In 3.x, the WAN publisher SPI allows the user to plug into the lifecycle of a ma
 
 The goal is to clean up and simplify the SPI that needs to be implemented by the user.
 
-=== WAN protocol
+=== WAN protocol (EE)
 https://github.com/hazelcast/hazelcast/pull/14934[#14934],
 https://github.com/hazelcast/hazelcast-enterprise/pull/2926[EE#2926],
 https://github.com/hazelcast/hazelcast/pull/15407[#15407],
@@ -167,7 +167,7 @@ it is quite verbose
 
 The goal is trying to address the issues above by providing both simple and safe ways of configuring WAN, when our built-in implementation and when using a custom implementation. This change deals solely with simplifying WAN replication configuration and making it more natural and easier to use. There is no new functionality provided to the user.
 
-=== Tracking of WAN Sync Events
+=== Tracking of WAN Sync Events (EE)
 https://github.com/hazelcast/hazelcast/pull/15221[#15221],
 https://github.com/hazelcast/hazelcast-enterprise/pull/3058[EE#3058],
 
