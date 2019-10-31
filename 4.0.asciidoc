@@ -362,7 +362,7 @@ Hazelcast clients have been designed to be used by multiple threads; the more th
 https://github.com/hazelcast/hazelcast-enterprise/pull/3168[EE#3168],
 https://github.com/hazelcast/hazelcast/pull/15587[15587],
 
-if the system detects that OpenSSL is available, then it will be enabled by default unless something has been configured otherwise. 
+If the system detects that OpenSSL is available, then it will be enabled by default unless something has been configured otherwise. 
 By default we increase the IO threadcount to processor_count/2 so we'll get as many IO threads as there are processors (internally we multiply by 2 because we have input threads and output threads).
 SSL encryption and decryption is very CPU intensive and the default of 6/8 IO threads isn't sufficient in case of key/value based usages. This PR changes that so we apply our recommendation as an out of the box setting.
 If for whatever reason this gives a performance regression, then use the following system property to revert to the defaults:
@@ -390,6 +390,7 @@ https://github.com/hazelcast/hazelcast/pull/15377[15377]
 
 == Ownerless Client
 https://github.com/hazelcast/hazelcast/pull/15327[15327]
+
 Previously, the clients had an owner member
 responsible for cleaning up their resources after they leave the cluster. Also, the
 ownership information was needed to be replicated to the whole cluster when a client joins the cluster.
