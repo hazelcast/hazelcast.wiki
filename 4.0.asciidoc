@@ -410,4 +410,6 @@ https://github.com/hazelcast/hazelcast/pull/15779[15779],
 https://github.com/hazelcast/hazelcast-enterprise/pull/3241[EE#3241],
 https://github.com/hazelcast/hazelcast/pull/15782[15782],
 https://github.com/hazelcast/hazelcast-enterprise/pull/3274[EE#3274],
-https://github.com/hazelcast/hazelcast/pull/15818[15818],
+https://github.com/hazelcast/hazelcast/pull/15818[15818]
+
+The overall goal is to provide the required metrics for a renewed MC that builds its views upon metrics data. This lead to the necessity to also provide a metrics system for a dynamically changing, user dependent larger number of metrics while keeping qualities of low memory consumption and low creation of litter (garbage) objects.
