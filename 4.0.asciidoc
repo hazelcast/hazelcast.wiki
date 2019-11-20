@@ -420,6 +420,8 @@ https://github.com/hazelcast/hazelcast/pull/15933[15933],
 https://github.com/hazelcast/hazelcast/pull/15682[15682],
 https://github.com/hazelcast/hazelcast/pull/15963[15963],
 https://github.com/hazelcast/hazelcast/pull/15988[15988],
-https://github.com/hazelcast/hazelcast/pull/15993[15993]
+https://github.com/hazelcast/hazelcast/pull/15993[15993],
+https://github.com/hazelcast/hazelcast/pull/16040[16040],
+https://github.com/hazelcast/hazelcast/pull/16070[16070]
 
 Previously, Hazelcast metrics were reported programmatically to the Hazelcast Management Center, one by one. Introducing new metrics required changes both in IMDG and in MC, which limited the number of metrics sent to MC. In 4.0 this has been changed to collecting and reporting all available metrics dynamically just by declaring them in IMDG. Besides reporting the metrics dynamically to MC exposing them on JMX is done dynamically as well. Both reporting to MC and exposing on JMX are toggleable by using the `metric` configuration element introduced in 4.0.
