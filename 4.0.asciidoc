@@ -113,6 +113,15 @@ https://github.com/hazelcast/hazelcast-enterprise/pull/3003[EE#3003],
 * use Credentials object only for authentication to prevent secrets leaks;
 * cleanup Credentials interface;
 
+=== TLS hostname validation
+https://github.com/hazelcast/hazelcast-enterprise/pull/3389[EE#3389]
+
+Host identity validation can be enabled for TLS connections. New `true`/`false` property `validateIdentity` is supported in Hazelcast-provided TLS factories - JSSE and OpenSSL/BoringSSL. Default value is `false`.
+
+Once enabled it configures newly created SSLEngine instances to do host identity validation on client-side of TLS connections. Only certificates with matching SAN (Subject Alternative Name) entries for given hostname or IP address are allowed.
+
+The algorithm used for matching endpoint identity is the HTTP one described in https://tools.ietf.org/html/rfc2818#section-3[RFC-2818 section 3]
+
 === HTTPs for Hazelcast bash scripts
 https://github.com/hazelcast/hazelcast/pull/15240[#15240]
 
