@@ -27,7 +27,7 @@ These classes should be checked that all structures and fields have been covered
   - `hazelcast-fullconfig-advanced-network-config.[xml&yaml]`
 - `hazelcast-default.[xml&yaml]` and `hazelcast-full-example.[xml&yaml]`
 - if you have permissions, also add them to 
-  - the `permissions` type in the `hazelcast-config-4.x.xsd`. 
+  - the `permissions` type in the `hazelcast-config-4.y.xsd`. 
   - `MemberDomProcessor#handleSecurityPermissions`
   - `YamlConfigBuilder#handleSecurityPermissions`
   - `hazelcast-fullconfig-without-network.[xml&yaml]` (verified by `AbstractConfigBuilderTest#testAllPermissionsCovered`)
@@ -56,7 +56,7 @@ These classes should be checked that all structures and fields have been covered
 - `hazelcast-spring-4.y.xsd`
 - `SpringXmlConfigBuilder`, `fullConfig-applicationContext-hazelcast.xml` and `TestFullApplicationContext`
   - add under root element to be able to create an instance of the data structure declaratively (see [here](https://github.com/mmedenjak/hazelcast/blob/0af05865db41d35e21a1e65776ff198c37f12d41/hazelcast-spring/src/test/resources/com/hazelcast/spring/fullConfig-applicationContext-hazelcast.xml#L607-L624)). If added here, also add in `HazelcastNamespaceHandler`
-  - if you have permissions, also add them to `hazelcast-spring-4.x.xsd`  under `client-permissions` element.
+  - if you have permissions, also add them to `hazelcast-spring-4.y.xsd`  under `client-permissions` element.
 
 #### Hazelcast Spring client config
 - `TestClientApplicationContext`
