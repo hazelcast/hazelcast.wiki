@@ -13,7 +13,7 @@ These classes should be checked that all structures and fields have been covered
 - `com.hazelcast.client.security.ClientSecurityTest`
 
 #### Hazelcast Member config
-- `hazelcast-config-4.x.xsd`
+- `hazelcast-config-4.y.xsd`
 - `MemberDomConfigProcessor`, `YamlMemberDomConfigProcessor` (only if YAML needs to derive)
 - XML & YAML tests: `AbstractConfigBuilderTest` -> `[XML&Yaml]ConfigBuilderTest`
   - XML-specific tests: `XmlOnlyConfigBuilderTest` 
@@ -40,11 +40,9 @@ These classes should be checked that all structures and fields have been covered
 
 #### Hazelcast Client config
 - `ClientConfig`
-- `hazelcast-client-config-4.0.xsd`
-- `hazelcast-client-full.xml`
-- `hazelcast-client-full.yaml`
-- `hazelcast-client-full.yaml`
-- `hazelcast-client-full-example.yaml`
+- `hazelcast-client-config-4.y.xsd`
+- `hazelcast-client-full.[xml&yaml]`
+- `hazelcast-client-full-example.[xml&yaml]`
 - `ClientDomConfigProcessor` , `YamlClientDomConfigProcessor` (only if YAML needs to derive)
 - `ClientConfigSections` (for root client configs)
 - `AbstractClientConfigBuilderTest`
@@ -55,7 +53,7 @@ These classes should be checked that all structures and fields have been covered
 - check if there is a corresponding JSON DTO, e.g. `MapConfigDTO` where the field needs to be added
 
 #### Hazelcast Spring config
-- `hazelcast-spring-4.x.xsd`
+- `hazelcast-spring-4.y.xsd`
 - `SpringXmlConfigBuilder`, `fullConfig-applicationContext-hazelcast.xml` and `TestFullApplicationContext`
   - add under root element to be able to create an instance of the data structure declaratively (see [here](https://github.com/mmedenjak/hazelcast/blob/0af05865db41d35e21a1e65776ff198c37f12d41/hazelcast-spring/src/test/resources/com/hazelcast/spring/fullConfig-applicationContext-hazelcast.xml#L607-L624)). If added here, also add in `HazelcastNamespaceHandler`
   - if you have permissions, also add them to `hazelcast-spring-4.x.xsd`  under `client-permissions` element.
@@ -64,4 +62,4 @@ These classes should be checked that all structures and fields have been covered
 - `TestClientApplicationContext`
 - `HazelcastClientBeanDefinitionParser`
 - `node-client-applicationContext-hazelcast.xml`
-- `hazelcast-spring-4.0.xsd`
+- `hazelcast-spring-4.y.xsd`
