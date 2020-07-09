@@ -28,8 +28,7 @@ These classes should be checked that all structures and fields have been covered
 - `hazelcast-default.[xml&yaml]` and `hazelcast-full-example.[xml&yaml]`
 - if you have permissions, also add them to 
   - the `permissions` type in the `hazelcast-config-4.y.xsd`. 
-  - `MemberDomProcessor#handleSecurityPermissions`
-  - `YamlConfigBuilder#handleSecurityPermissions`
+  - `MemberDomConfigProcessor#handleSecurityPermissions`
   - `hazelcast-fullconfig-without-network.[xml&yaml]` (verified by `AbstractConfigBuilderTest#testAllPermissionsCovered`)
 
 ##### Verify
