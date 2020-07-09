@@ -1,4 +1,4 @@
-These classes should be checked that all structures and fields have been covered. This list can be used as a checklist when adding new configuration types.
+These classes should be checked that all structures and fields have been covered. This list can be used as a checklist when adding new configuration types. This is an exhaustive list of places which deal with configuration. **Actual cases of adding or altering configuration may or may not need to change each one, it depends on how the configuration will be used and which config features will be supported.**
 
 #### Dynamic config
 - `ClientDynamicClusterConfig` and `DynamicConfigurationAwareConfig`
