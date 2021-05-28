@@ -38,6 +38,37 @@ These classes should be checked that all structures and fields have been covered
   - Test kind: Pattern
   - Pattern: `^.*Yaml.*Test$||com.hazelcast.config.yaml.W3cDomTest||com.hazelcast.config.ServiceConfigTest||^.*Xml.*Test$||^.*XML.*Test$`
 
+##### YAML configuration schema update
+
+After updating `hazelcast-full-example.yaml` with new properties, some of the unittests (eg. `XmlYamlConfigBuilderEqualsTest#testFullExample()`) will fail with `SchemaViolationConfigurationException`s, because the JSON schema doesn't include the new properties yet.
+
+To fix that:
+ * you need to update the `hazelcast/src/main/resources/hazelcast-config-5.0.json` schema file to reflect your changes.
+ * please also add some new tests (or modify existing ones) to cover the schema change
+
+NOTE: for each new property please add proper `"description"` and `"default"` attributes in the schema
+ 
+NOTE: please do not skip the tests!
+
+The tests of the schema are under the root directory `hazelcast/src/test/resources/com/hazelcast/config/yaml/testcases/`. The tests are defined in json files, which are separated into subdirectories of the root:
+ * the member-only tests are in `member/` (run by `MemberYamlSchemaTest`)
+ * the client-only tests are in `client/` (run by `ClientYamlSchemaTest`)
+ * the tests that apply to both member and client config are in `common/` (run by both tests)
+ 
+Each testcase is declared in a json file following this structure:
+  * the `"instance"` property defines the actual config (in json format) which will be validated against the schema under test (so the only child of `"instance"` will be `"hazelcast"` or `"hazelcast-client"`)
+  * the `"error"` defines the validation error expected by the test, to be thrown . This is in json as well The structure of expected errors is [documented here](https://github.com/everit-org/json-schema#json-report-of-the-failures), but you won't have to write it by hand. For happy-path tests (where the config should be valid) the `"error"` should be `null` (but you shouldn't omit the `"error"` key)
+  
+To add tests to your changes, please
+ * add a happy-path test json file under the appropriate subdirectory, which means a valid config under `"instance"`, with `"error": null`
+ * add at least one failure-path test json by
+    - passing an `"instance"` with a config that fails in as many ways as possible (including basic type errors, unrecognized properties, range failures, etc)
+    - initially setting `"error": null`
+    - running the test and verifying that the logged validation error covers every sub-failures you expect
+    - copy the logged validation error json into the `"error"` property of the test json file
+    - running the test again to check if it passes
+
+
 #### Hazelcast Client config
 - `ClientConfig`
 - `hazelcast-client-config-4.y.xsd`
