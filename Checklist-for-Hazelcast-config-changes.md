@@ -14,7 +14,7 @@ These classes should be checked that all structures and fields have been covered
 
 #### Hazelcast Member config
 - add or update read-only config in `com.hazelcast.internal.config.*ReadOnly`
-- `hazelcast-config-x.y.xsd`
+- `hazelcast-config-x.y.[xsd&json]`
 - `MemberDomConfigProcessor`, `YamlMemberDomConfigProcessor` (only if YAML needs to derive)
 - XML & YAML tests: `AbstractConfigBuilderTest` -> `[XML&Yaml]ConfigBuilderTest`
   - XML-specific tests: `XmlOnlyConfigBuilderTest` 
