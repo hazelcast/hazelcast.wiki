@@ -1,9 +1,10 @@
 These classes should be checked that all structures and fields have been covered. This list can be used as a checklist when adding new configuration types. This is an exhaustive list of places which deal with configuration. **Actual cases of adding or altering configuration may or may not need to change each one, it depends on how the configuration will be used and which config features will be supported (e.g. will dynamic config be supported or not, is the config only on member or is it also set on the client).**
 
 #### Dynamic config
-- `ClientDynamicClusterConfig` and `DynamicConfigurationAwareConfig`
-- `ConfigurationService`
-- `ClusterWideConfigurationService`, `ClusterWideConfigurationService#registerConfigLocally`
+- `ClientDynamicClusterConfig`, `DynamicConfigurationAwareConfig`
+- `ConfigurationService`, `ClusterWideConfigurationService`, `ClusterWideConfigurationService#registerConfigLocally`, `EnterpriseClusterWideConfigurationService`, `EnterpriseClusterWideConfigurationService#ConfigUpdate#scanAll`, `EnterpriseClusterWideConfigurationService#ConfigUpdate#applyAll`
+- `DynamicConfigGeneratorUtil`, `DynamicConfigXmlGenerator`, `DynamicConfigYamlGenerator`, `AbstractDynamicConfigGeneratorTest`, `DynamicConfigXmlGeneratorTest`, `DynamicConfigYamlGeneratorTest`
+- `RewriteUtil#generateRewriteChunk`, `RewriteUtil#checkDynamicConfigurationNotPersistedYet`
 
 #### Permissions
 - `PermissionConfig`
@@ -36,7 +37,7 @@ These classes should be checked that all structures and fields have been covered
 - equality of xml and yaml files: `XmlYamlConfigBuilderEqualsTest` (relies on `ConfigXmlGenerator`)
 - declarative config tests (in intellij):
   - Test kind: Pattern
-  - Pattern: `^.*Yaml.*Test$||com.hazelcast.config.yaml.W3cDomTest||com.hazelcast.config.ServiceConfigTest||^.*Xml.*Test$||^.*XML.*Test$`
+  - Pattern: `^.*Yaml.*Test$||com.hazelcast.internal.config.yaml.W3cDomTest||com.hazelcast.config.ServiceConfigTest||^.*Xml.*Test$||^.*XML.*Test$`
 
 ##### YAML configuration schema update
 
@@ -81,7 +82,7 @@ To add tests to your changes, please
 - `FailoverClientConfigSupport` and its test `FailoverConfigTest`
 
 #### JSON
-- check if there is a corresponding JSON DTO, e.g. `MapConfigDTO` where the field needs to be added
+- check if there is a corresponding JSON DTO, e.g. `WanReplicationConfigDTO` where the field needs to be added
 
 #### Hazelcast Spring config
 - `hazelcast-spring-x.y.xsd`
