@@ -89,6 +89,7 @@ To add tests to your changes, please
 - `SpringXmlConfigBuilder`, `fullConfig-applicationContext-hazelcast.xml` and `TestFullApplicationContext`
   - add under root element to be able to create an instance of the data structure declaratively (see [here](https://github.com/mmedenjak/hazelcast/blob/0af05865db41d35e21a1e65776ff198c37f12d41/hazelcast-spring/src/test/resources/com/hazelcast/spring/fullConfig-applicationContext-hazelcast.xml#L607-L624)). If added here, also add in `HazelcastNamespaceHandler`
   - if you have permissions, also add them to `hazelcast-spring-x.y.xsd`  under `client-permissions` element.
+  - if you have advanced networking changes, also add them to `advancedNetworkConfig-applicationContext-hazelcast.xml` and `TestAdvancedNetworkApplicationContext`.
 
 #### Hazelcast Spring client config
 - `TestClientApplicationContext`
