@@ -73,6 +73,7 @@ To add tests to your changes, please
 #### Hazelcast Client config
 - `ClientConfig`
 - `hazelcast-client-config-x.y.xsd`
+- `hazelcast-config-x.y.json` for the client-side changes, as described in the above section
 - `hazelcast-client-full.[xml&yaml]`
 - `hazelcast-client-full-example.[xml&yaml]`
 - `ClientDomConfigProcessor` , `YamlClientDomConfigProcessor` (only if YAML needs to derive)
