@@ -2,6 +2,9 @@
 * How to make config changes properly: [Checklist](Checklist-for-Hazelcast-config-changes)
 * Notes for [Multicast behavior on different platforms](Multicast-behavior-on-different-platforms)
 
+## Knowledge base
+* [TLS with OPTIONAL mutualAuthentication](KB:-TLS-with-OPTIONAL-mutualAuthentication)
+
 ## Resources
 
 * Code samples: https://github.com/hazelcast/hazelcast-code-samples
