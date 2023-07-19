@@ -3,7 +3,7 @@
 * Notes for [Multicast behavior on different platforms](Multicast-behavior-on-different-platforms)
 
 ## Knowledge base
-* [TLS with OPTIONAL mutualAuthentication](KB:-TLS-with-OPTIONAL-mutualAuthentication)
+* [TLS with OPTIONAL mutualAuthentication](KB%3A-TLS-with-OPTIONAL-mutualAuthentication)
 
 ## Resources
 
