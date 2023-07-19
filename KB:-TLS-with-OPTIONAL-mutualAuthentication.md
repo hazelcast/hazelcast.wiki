@@ -258,3 +258,7 @@ javax.net.ssl|ERROR|25|hz.elegant_proskuriakova.cached.thread-3|2023-07-19 10:00
 
 )
 ```
+
+## Resources
+* https://datatracker.ietf.org/doc/html/rfc8446
+* https://tls13.xargs.org/
