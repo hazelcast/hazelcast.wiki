@@ -4,6 +4,7 @@
 
 ## Knowledge base
 * [TLS with OPTIONAL mutualAuthentication](KB%3A-TLS-with-OPTIONAL-mutualAuthentication)
+* [TLS accepts expired certificate in Java](KB%3A-TLS-accepts-expired-certificate-in-Java)
 
 ## Resources
 
