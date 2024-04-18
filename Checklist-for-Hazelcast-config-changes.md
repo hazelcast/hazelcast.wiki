@@ -6,6 +6,8 @@ These classes should be checked that all structures and fields have been covered
 - `DynamicConfigGeneratorUtil`, `DynamicConfigXmlGenerator`, `DynamicConfigYamlGenerator`, `AbstractDynamicConfigGeneratorTest`, `DynamicConfigXmlGeneratorTest`, `DynamicConfigYamlGeneratorTest`
 - `RewriteUtil#generateRewriteChunk`, `RewriteUtil#checkDynamicConfigurationNotPersistedYet`
 - `DynamicConfigAdd*ConfigCodec` (If you update a config that can be dynamically updated, check the dynamic configuration change codecs to cover this change)
+- if you add a new top-level configuration, ensure that it is included in `ClusterWideConfigurationService#allConfigurations`
+
 #### Permissions
 - `PermissionConfig`
 - `com.hazelcast.security.SecurityUtil#createPermission`
