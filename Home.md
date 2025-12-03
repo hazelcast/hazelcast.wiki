@@ -12,5 +12,5 @@
 * Hazelcast Tutorials: https://docs.hazelcast.com/tutorials/
 * Reference manual for the latest release: https://docs.hazelcast.com/hazelcast/latest/
 * Release notes: https://docs.hazelcast.com/hazelcast/latest/release-notes/releases
-* Mastering Hazelcast (E-Book) - Nice start to grasp Hazelcast https://drive.google.com/open?id=1dSxEpQEWmIfUsH1tE9NZjEVIFO8mgRML&usp=drive_fs
+* Mastering Hazelcast (E-Book) - Nice start to grasp Hazelcast https://hazelcast.com/resources/mastering-hazelcast/
 
