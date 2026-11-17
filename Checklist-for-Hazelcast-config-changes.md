@@ -99,3 +99,6 @@ To add tests to your changes, please
 - `HazelcastClientBeanDefinitionParser`
 - `node-client-applicationContext-hazelcast.xml`
 - `hazelcast-spring-x.y.xsd`
+
+#### Common Utility for Sensitive Field Masking
+Please, use `SensitiveDataMasker` utility for any kind of masking. If the config is already covered by sensitive fields defined in the `SensitiveDataMasker`, `ConfigXmlGenerator` will mask it if `maskSensitiveFields` is set.
